@@ -1,0 +1,339 @@
+<div class="booking-container">
+  <!-- Cabecera Principal -->
+  <header class="booking-header">
+    <div class="logo-area">
+      <span class="gold-scissors">✂</span>
+      <h1>BARBERÍA <span class="gold-text">VIP</span></h1>
+    </div>
+    <p class="subtitle">Gestión de Citas Premium en Tiempo Real</p>
+  </header>
+
+  <!-- Loader General -->
+  @if (isLoading()) {
+    <div class="loading-overlay">
+      <div class="spinner"></div>
+      <p>Cargando información del salón...</p>
+    </div>
+  }
+
+  <!-- Banner de Bienvenida y Semilla de Datos -->
+  @if (!isLoading() && clients().length === 0 && barbers().length === 0) {
+    <div class="seed-card animate-fade-in">
+      <div class="seed-icon">⚡</div>
+      <div class="seed-content">
+        <h3>¡Bienvenido al Panel de Agendamiento!</h3>
+        <p>Detectamos que la base de datos está vacía. Para probar el sistema de inmediato, puedes sembrar automáticamente barberos y clientes de prueba.</p>
+        <button class="btn btn-seed" (click)="seedDemoData()" [disabled]="isSubmitting()">
+          @if (isSubmitting()) {
+            <span class="spinner-small"></span> Sembrando...
+          } @else {
+            ✨ Sembrar Datos de Prueba (Barberos y Clientes)
+          }
+        </button>
+      </div>
+    </div>
+  }
+
+  <div class="main-layout">
+    <!-- COLUMNA IZQUIERDA: FORMULARIO REACTIVO -->
+    <section class="form-section">
+      <div class="card card-glow">
+        <div class="card-header">
+          <h2>Agendar Nueva Cita</h2>
+          <p>Completa el formulario para reservar un espacio</p>
+        </div>
+
+        <!-- Alertas de Éxito / Error -->
+        @if (successMessage()) {
+          <div class="alert alert-success animate-slide-in">
+            <span class="alert-icon">✓</span>
+            <span class="alert-text">{{ successMessage() }}</span>
+          </div>
+        }
+        @if (errorMessage()) {
+          <div class="alert alert-danger animate-slide-in">
+            <span class="alert-icon">⚠</span>
+            <span class="alert-text">{{ errorMessage() }}</span>
+          </div>
+        }
+
+        <!-- FORMULARIO PRINCIPAL -->
+        <form [formGroup]="bookingForm" (ngSubmit)="onSubmit()" class="reactive-form">
+          <!-- Campo: Cliente -->
+          <div class="form-group">
+            <label for="userId">
+              <span>Cliente <span class="required">*</span></span>
+              <button type="button" class="btn-link" (click)="showQuickUserForm.set(!showQuickUserForm())">
+                {{ showQuickUserForm() ? '✕ Cancelar' : '+ Registrar Cliente' }}
+              </button>
+            </label>
+            <div class="select-wrapper">
+              <select id="userId" formControlName="userId" class="form-control">
+                <option value="" disabled selected>Selecciona un cliente...</option>
+                @for (client of clients(); track client.id) {
+                  <option [value]="client.id">{{ client.name }} ({{ client.email }})</option>
+                }
+              </select>
+            </div>
+            @if (bookingForm.get('userId')?.touched && bookingForm.get('userId')?.errors?.['required']) {
+              <div class="error-msg">El cliente es requerido.</div>
+            }
+          </div>
+
+          <!-- SUB-FORMULARIO INLINE: CREAR USUARIO RÁPIDO -->
+          @if (showQuickUserForm()) {
+            <div class="quick-user-drawer animate-slide-down" [formGroup]="quickUserForm">
+              <h4>Registrar Nuevo Cliente</h4>
+              <div class="form-row">
+                <div class="form-group-inline">
+                  <input type="text" formControlName="name" placeholder="Nombre completo" class="form-control-small">
+                  @if (quickUserForm.get('name')?.touched && quickUserForm.get('name')?.errors?.['required']) {
+                    <span class="error-msg">Requerido.</span>
+                  }
+                </div>
+                <div class="form-group-inline">
+                  <input type="email" formControlName="email" placeholder="Correo electrónico" class="form-control-small">
+                  @if (quickUserForm.get('email')?.touched && quickUserForm.get('email')?.errors?.['email']) {
+                    <span class="error-msg">Email inválido.</span>
+                  }
+                </div>
+                <button type="button" class="btn btn-primary-small" (click)="onQuickUserSubmit()" [disabled]="quickUserForm.invalid || isSubmitting()">
+                  Guardar
+                </button>
+              </div>
+            </div>
+          }
+
+          <!-- Campo: Barbero -->
+          <div class="form-group">
+            <label for="barberId">Barbero Especialista <span class="required">*</span></label>
+            <div class="select-wrapper">
+              <select id="barberId" formControlName="barberId" class="form-control">
+                <option value="" disabled selected>Selecciona un barbero especialista...</option>
+                @for (barber of barbers(); track barber.id) {
+                  <option [value]="barber.id">{{ barber.name }}</option>
+                }
+              </select>
+            </div>
+            @if (bookingForm.get('barberId')?.touched && bookingForm.get('barberId')?.errors?.['required']) {
+              <div class="error-msg">El barbero es requerido.</div>
+            }
+          </div>
+
+          <!-- Campo: Fecha -->
+          <div class="form-group">
+            <label for="date">Fecha de Cita <span class="required">*</span></label>
+            <input type="date" id="date" formControlName="date" class="form-control" />
+            @if (bookingForm.get('date')?.touched && bookingForm.get('date')?.errors?.['required']) {
+              <div class="error-msg">La fecha es requerida.</div>
+            }
+          </div>
+
+          <!-- Campo: Hora (Selector de Slots VIP en Grid) -->
+          <div class="form-group">
+            <label>Hora Seleccionada <span class="required">*</span></label>
+            <input type="hidden" formControlName="time">
+            
+            <div class="time-slots-grid">
+              @for (slot of timeSlots; track slot) {
+                <button 
+                  type="button" 
+                  class="time-chip" 
+                  [class.active]="bookingForm.get('time')?.value === slot"
+                  (click)="bookingForm.get('time')?.setValue(slot)"
+                >
+                  {{ slot }}
+                </button>
+              }
+            </div>
+            
+            @if (bookingForm.get('time')?.touched && bookingForm.get('time')?.errors?.['required']) {
+              <div class="error-msg">Debes seleccionar una hora para tu cita.</div>
+            }
+          </div>
+
+          <!-- Validación Cruzada: Fecha en el Pasado -->
+          @if (bookingForm.touched && bookingForm.errors?.['pastDateTime']) {
+            <div class="alert alert-danger animate-fade-in text-center">
+              ⚠ La cita debe ser en una fecha y hora futura.
+            </div>
+          }
+
+          <!-- Botón Enviar -->
+          <button 
+            type="submit" 
+            class="btn btn-submit" 
+            [disabled]="bookingForm.invalid || isSubmitting()"
+          >
+            @if (isSubmitting()) {
+              <span class="spinner-small"></span> Agendando Espacio...
+            } @else {
+              Confirmar Cita VIP ✂
+            }
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- COLUMNA DERECHA: CITAS CONFIRMADAS -->
+    <section class="appointments-section">
+      <div class="card card-dark">
+        <div class="card-header flex-header">
+          <div>
+            <h2>Citas Agendadas</h2>
+            <p>Agenda general del salón</p>
+          </div>
+          <button type="button" class="btn btn-refresh" (click)="loadAllData()" title="Actualizar lista">
+            🔄
+          </button>
+        </div>
+
+        <div class="appointments-list-container">
+          @if (appointments().length === 0) {
+            <div class="empty-state">
+              <div class="empty-icon">📅</div>
+              <h3>Sin reservas agendadas</h3>
+              <p>No se encontraron citas en el sistema. ¡Completa el formulario para reservar la primera!</p>
+            </div>
+          } @else {
+            <div class="appointments-list">
+              @for (appt of appointments(); track appt.id) {
+                <div class="swipe-container" 
+                  [class.is-editing]="editingApptId() === appt.id"
+                  [class.is-swapping]="swappingSourceId() !== null"
+                >
+                  <!-- Acciones del deslizamiento IZQUIERDO (Revela al deslizar a la DERECHA) -->
+                  <div class="swipe-actions-left" (click)="startSwap(appt.id)">
+                    <span class="swipe-action-icon">🔄</span>
+                    <span class="swipe-action-text">Intercambiar</span>
+                  </div>
+
+                  <!-- Acciones del deslizamiento DERECHO (Revela al deslizar a la IZQUIERDA) -->
+                  <div class="swipe-actions-right" (click)="startReschedule(appt)">
+                    <span class="swipe-action-icon">📅</span>
+                    <span class="swipe-action-text">Cambiar Turno</span>
+                  </div>
+
+                  <!-- Tarjeta que se desliza -->
+                  <div 
+                    [id]="'appt-card-' + appt.id"
+                    class="appointment-card animate-fade-in"
+                    [class.swiped-left]="activeSwipeId() === appt.id && activeSwipeDirection() === 'left'"
+                    [class.swiped-right]="activeSwipeId() === appt.id && activeSwipeDirection() === 'right'"
+                    [class.is-swapping-source]="swappingSourceId() === appt.id"
+                    [class.is-swapping-target]="swappingSourceId() !== null && swappingSourceId() !== appt.id"
+                    (mousedown)="onDragStart($event, appt.id)"
+                    (touchstart)="onDragStart($event, appt.id)"
+                    (click)="swappingSourceId() ? selectSwapTarget(appt.id) : null"
+                  >
+                    <!-- Indicadores visuales de deslizar -->
+                    <div class="swipe-indicators">
+                      <span class="indicator-left">🔄 Intercambiar ⟩</span>
+                      <span class="indicator-right">⟨ Reprogramar 📅</span>
+                    </div>
+
+                    <!-- Overlay de Destino de Intercambio -->
+                    @if (swappingSourceId() !== null && swappingSourceId() !== appt.id) {
+                      <div class="swap-target-overlay animate-fade-in">
+                        <span class="swap-overlay-icon">🔄</span>
+                        <span class="swap-overlay-text">Toca para intercambiar horarios con este turno</span>
+                      </div>
+                    }
+
+                    <!-- Badge de Origen del Intercambio -->
+                    @if (swappingSourceId() === appt.id) {
+                      <div class="swap-active-badge animate-pulse">
+                        <span>🔄 Turno Seleccionado para Intercambiar</span>
+                        <button type="button" class="btn-cancel-swap" (click)="$event.stopPropagation(); cancelSwap()">
+                          ✕ Cancelar
+                        </button>
+                      </div>
+                    }
+
+                    <div class="appt-status-badge" [class.confirmed]="appt.status === 'CONFIRMED'">
+                      {{ appt.status }}
+                    </div>
+                    <div class="appt-time-badge">
+                      <span class="time-clock">🕒</span>
+                      <span>{{ appt.date | date: 'dd/MM/yyyy - HH:mm' }}</span>
+                    </div>
+                    
+                    <div class="appt-details">
+                      <div class="detail-row">
+                        <span class="label">Cliente:</span>
+                        <strong class="value">{{ appt.user?.name || 'Cliente de Prueba' }}</strong>
+                      </div>
+                      <div class="detail-row">
+                        <span class="label">Barbero:</span>
+                        <strong class="value gold-value">{{ appt.barber?.name || 'Especialista' }}</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Formulario Inline de Reprogramación -->
+                  @if (editingApptId() === appt.id) {
+                    <div class="inline-edit-drawer animate-slide-down">
+                      <h4>Reprogramar Turno VIP ✂</h4>
+                      
+                      <!-- Selector de Fecha -->
+                      <div class="form-group-inline-edit">
+                        <label>Nueva Fecha:</label>
+                        <input 
+                          type="date" 
+                          [value]="editDate()" 
+                          (change)="editDate.set($any($event.target).value)" 
+                          class="form-control-small"
+                        />
+                      </div>
+
+                      <!-- Selector de Barbero -->
+                      <div class="form-group-inline-edit">
+                        <label>Especialista:</label>
+                        <select 
+                          [value]="editBarberId()" 
+                          (change)="editBarberId.set($any($event.target).value)"
+                          class="form-control-small"
+                        >
+                          @for (barber of barbers(); track barber.id) {
+                            <option [value]="barber.id">{{ barber.name }}</option>
+                          }
+                        </select>
+                      </div>
+
+                      <!-- Selector de Hora (Chips) -->
+                      <div class="form-group-inline-edit">
+                        <label>Selecciona Nueva Hora:</label>
+                        <div class="time-slots-grid-small">
+                          @for (slot of timeSlots; track slot) {
+                            <button 
+                              type="button" 
+                              class="time-chip-small" 
+                              [class.active]="editTime() === slot"
+                              (click)="editTime.set(slot)"
+                            >
+                              {{ slot }}
+                            </button>
+                          }
+                        </div>
+                      </div>
+
+                      <!-- Acciones de Edición -->
+                      <div class="edit-actions">
+                        <button type="button" class="btn-small btn-cancel" (click)="cancelReschedule()">
+                          Cancelar
+                        </button>
+                        <button type="button" class="btn-small btn-save" (click)="saveReschedule(appt.id)">
+                          Guardar Turno ✂
+                        </button>
+                      </div>
+                    </div>
+                  }
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

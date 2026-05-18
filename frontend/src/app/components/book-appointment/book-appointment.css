@@ -1,0 +1,1066 @@
+/* Estilos Globales de Barbería VIP - Diseño Premium y Moderno */
+
+:host {
+  display: block;
+  font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #0b0c10;
+  color: #c5c6c7;
+  min-height: 100vh;
+  padding: 2rem 1.5rem;
+  box-sizing: border-box;
+}
+
+.booking-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Cabecera Principal */
+.booking-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  animation: fadeInDown 0.8s ease;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.gold-scissors {
+  font-size: 2.2rem;
+  color: #c5a059;
+  transform: rotate(-45deg);
+  display: inline-block;
+  text-shadow: 0 0 10px rgba(197, 160, 89, 0.4);
+}
+
+.booking-header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #ffffff;
+  margin: 0;
+}
+
+.gold-text {
+  color: #c5a059;
+  background: linear-gradient(135deg, #ebd09c 0%, #c5a059 50%, #906e30 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 4px 12px rgba(197, 160, 89, 0.1);
+}
+
+.subtitle {
+  font-size: 1.1rem;
+  color: #8f9499;
+  font-weight: 300;
+  letter-spacing: 1px;
+  margin-top: 0.25rem;
+}
+
+/* Reusable Cards */
+.card {
+  background: #16171b;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.card-glow:hover {
+  border-color: rgba(197, 160, 89, 0.25);
+  box-shadow: 0 20px 40px rgba(197, 160, 89, 0.05), 0 1px 3px rgba(0, 0, 0, 0.5);
+  transform: translateY(-2px);
+}
+
+.card-dark {
+  background: #111215;
+}
+
+.card-header {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding-bottom: 1rem;
+}
+
+.card-header h2 {
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 0 0 0.4rem 0;
+  letter-spacing: 0.5px;
+}
+
+.card-header p {
+  font-size: 0.9rem;
+  color: #8f9499;
+  margin: 0;
+  font-weight: 300;
+}
+
+.flex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* Main Layout Grid */
+.main-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Forms CSS */
+.reactive-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #ffffff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.required {
+  color: #e74c3c;
+}
+
+.form-control {
+  background-color: #0b0c10;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  color: #ffffff;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-family: inherit;
+  transition: all 0.25s ease;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+}
+
+.form-control:focus {
+  border-color: #c5a059;
+  box-shadow: 0 0 8px rgba(197, 160, 89, 0.2);
+  background-color: #121318;
+}
+
+/* Select wrapper for custom arrow style */
+.select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.select-wrapper select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+.select-wrapper::after {
+  content: '▾';
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c5a059;
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+/* Time slots selection */
+.time-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.time-chip {
+  background: #111215;
+  border: 1.5px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #c5c6c7;
+  padding: 0.6rem 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: inherit;
+}
+
+.time-chip:hover {
+  border-color: #c5a059;
+  color: #ffffff;
+  background-color: rgba(197, 160, 89, 0.05);
+}
+
+.time-chip.active {
+  background: linear-gradient(135deg, #ebd09c 0%, #c5a059 100%);
+  color: #0b0c10;
+  border-color: #c5a059;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(197, 160, 89, 0.3);
+}
+
+/* Buttons */
+.btn {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 0.9rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: none;
+  outline: none;
+}
+
+.btn-submit {
+  background: linear-gradient(135deg, #ebd09c 0%, #c5a059 100%);
+  color: #0b0c10;
+  box-shadow: 0 6px 20px rgba(197, 160, 89, 0.2);
+  margin-top: 1rem;
+}
+
+.btn-submit:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(197, 160, 89, 0.3);
+}
+
+.btn-submit:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-submit:disabled, .btn-primary-small:disabled {
+  background: #2b2b30;
+  color: #666;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.btn-refresh {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  padding: 0.4rem;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-refresh:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #c5a059;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  text-decoration: underline;
+  font-family: inherit;
+}
+
+.btn-link:hover {
+  color: #ebd09c;
+}
+
+/* Quick User Registration Drawer */
+.quick-user-drawer {
+  background-color: #0f1013;
+  border: 1px dashed rgba(197, 160, 89, 0.3);
+  border-radius: 10px;
+  padding: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.quick-user-drawer h4 {
+  margin: 0 0 0.8rem 0;
+  font-size: 0.95rem;
+  color: #c5a059;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.form-group-inline {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-control-small {
+  background-color: #16171b;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: #ffffff;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.85rem;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-control-small:focus {
+  border-color: #c5a059;
+}
+
+.btn-primary-small {
+  background-color: #c5a059;
+  color: #0b0c10;
+  font-size: 0.85rem;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-weight: 600;
+  height: 33px;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary-small:hover:not(:disabled) {
+  background-color: #ebd09c;
+}
+
+/* Alerts and Validation Messages */
+.alert {
+  padding: 0.9rem 1.2rem;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+}
+
+.alert-success {
+  background-color: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.25);
+  color: #2ecc71;
+}
+
+.alert-danger {
+  background-color: rgba(231, 76, 60, 0.1);
+  border: 1px solid rgba(231, 76, 60, 0.25);
+  color: #e74c3c;
+}
+
+.alert-icon {
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.error-msg {
+  color: #e74c3c;
+  font-size: 0.8rem;
+  margin-top: 0.2rem;
+  font-weight: 400;
+}
+
+.text-center {
+  text-align: center;
+}
+
+/* Appointments List Display (Right side) */
+.appointments-list-container {
+  max-height: 550px;
+  overflow-y: auto;
+  padding-right: 0.5rem;
+}
+
+/* Custom scrollbar for appointments container */
+.appointments-list-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+.appointments-list-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.appointments-list-container::-webkit-scrollbar-thumb {
+  background-color: rgba(197, 160, 89, 0.15);
+  border-radius: 4px;
+}
+
+.appointments-list-container::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(197, 160, 89, 0.35);
+}
+
+.appointments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.appointment-card {
+  background-color: #16171b;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-left: 4px solid #c5a059;
+  border-radius: 8px;
+  padding: 1.2rem;
+  position: relative;
+  transition: all 0.25s ease;
+}
+
+.appointment-card:hover {
+  border-color: rgba(197, 160, 89, 0.15);
+  transform: translateX(4px);
+  background-color: #1a1b20;
+}
+
+.appt-status-badge {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  background-color: #2b2b30;
+  color: #c5c6c7;
+}
+
+.appt-status-badge.confirmed {
+  background-color: rgba(46, 204, 113, 0.15);
+  color: #2ecc71;
+  border: 1px solid rgba(46, 204, 113, 0.2);
+  text-shadow: 0 0 5px rgba(46, 204, 113, 0.2);
+}
+
+.appt-time-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: #ffffff;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+}
+
+.time-clock {
+  color: #c5a059;
+}
+
+.appt-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.03);
+  padding-bottom: 0.2rem;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.detail-row .label {
+  color: #8f9499;
+  font-size: 0.85rem;
+}
+
+.detail-row .value {
+  color: #ffffff;
+}
+
+.detail-row .gold-value {
+  color: #ebd09c;
+}
+
+/* Empty States */
+.empty-state {
+  text-align: center;
+  padding: 4rem 1.5rem;
+  color: #8f9499;
+}
+
+.empty-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  opacity: 0.4;
+}
+
+.empty-state h3 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem 0;
+}
+
+.empty-state p {
+  font-size: 0.85rem;
+  margin: 0;
+  line-height: 1.5;
+  font-weight: 300;
+}
+
+/* Seeding Notice Card */
+.seed-card {
+  background: linear-gradient(135deg, rgba(197, 160, 89, 0.08) 0%, rgba(22, 23, 27, 0.9) 100%);
+  border: 1px solid rgba(197, 160, 89, 0.2);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  display: flex;
+  gap: 1.2rem;
+  align-items: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.seed-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+.seed-content h3 {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.1rem;
+  color: #ebd09c;
+  font-weight: 600;
+}
+
+.seed-content p {
+  margin: 0 0 1rem 0;
+  font-size: 0.9rem;
+  color: #c5c6c7;
+  line-height: 1.4;
+}
+
+.btn-seed {
+  background-color: rgba(197, 160, 89, 0.12);
+  border: 1.5px solid #c5a059;
+  color: #ebd09c;
+  font-size: 0.9rem;
+  padding: 0.6rem 1.2rem;
+  font-weight: 500;
+}
+
+.btn-seed:hover:not(:disabled) {
+  background-color: #c5a059;
+  color: #0b0c10;
+  box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+}
+
+/* General Loading Overlay */
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(11, 12, 16, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.loading-overlay p {
+  color: #ebd09c;
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Pure CSS Spinners */
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid rgba(197, 160, 89, 0.1);
+  border-left-color: #c5a059;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.spinner-small {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-left-color: currentColor;
+  border-radius: 50%;
+  display: inline-block;
+  animation: spin 0.8s linear infinite;
+}
+
+/* Keyframes and Animations */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-down {
+  animation: slideDown 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    overflow: hidden;
+  }
+  to {
+    opacity: 1;
+    height: auto;
+  }
+}
+
+/* Responsive Media Queries */
+@media (max-width: 900px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  
+  :host {
+    padding: 1.5rem 1rem;
+  }
+  
+  .booking-header h1 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 500px) {
+  .form-row {
+    flex-direction: column;
+    width: 100%;
+  }
+  .form-group-inline {
+    width: 100%;
+  }
+  .btn-primary-small {
+    width: 100%;
+    margin-top: 0.25rem;
+  }
+  .time-slots-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .card {
+    padding: 1.25rem;
+  }
+}
+
+/* --- SWIPEABLE APPOINTMENTS & INLINE EDIT STYLES --- */
+
+.swipe-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: #111215;
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  margin-bottom: 1.2rem;
+}
+
+.swipe-container.is-editing {
+  border-color: rgba(197, 160, 89, 0.3);
+  box-shadow: 0 10px 30px rgba(197, 160, 89, 0.08);
+}
+
+/* Acciones ocultas detrás de la tarjeta: LADO IZQUIERDO (Revela al deslizar a la DERECHA) */
+.swipe-actions-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(135deg, #1abc9c 0%, #16a085 100%);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  z-index: 1;
+  border-radius: 12px 0 0 12px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+/* Acciones ocultas detrás de la tarjeta: LADO DERECHO (Revela al deslizar a la IZQUIERDA) */
+.swipe-actions-right {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 120px;
+  background: linear-gradient(135deg, #c5a059 0%, #906e30 100%);
+  color: #0b0c10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  cursor: pointer;
+  z-index: 1;
+  border-radius: 0 12px 12px 0;
+  font-weight: 700;
+  font-size: 0.85rem;
+  transition: opacity 0.2s ease;
+  user-select: none;
+}
+
+.swipe-actions-left:hover, .swipe-actions-right:hover {
+  filter: brightness(1.1);
+}
+
+.swipe-action-icon {
+  font-size: 1.4rem;
+}
+
+/* Indicadores visuales de deslizar en la tarjeta */
+.swipe-indicators {
+  position: absolute;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 0.4rem;
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.65rem;
+  color: rgba(255, 255, 255, 0.15);
+  font-weight: 500;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  z-index: 3;
+}
+
+/* Ocultar indicadores cuando se está editando, deslizado o en modo intercambio */
+.appointment-card.swiped-left .swipe-indicators,
+.appointment-card.swiped-right .swipe-indicators,
+.swipe-container.is-editing .swipe-indicators,
+.swipe-container.is-swapping .swipe-indicators {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* La tarjeta que el usuario arrastra */
+.appointment-card {
+  position: relative;
+  z-index: 2;
+  background-color: #16171b;
+  border: none;
+  border-left: 4px solid #c5a059;
+  border-radius: 12px;
+  padding: 1.2rem 1.2rem 1.6rem 1.2rem; /* padding extra abajo para dar espacio a los indicadores */
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y; /* Permite arrastre horizontal y scroll vertical */
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.appointment-card:active {
+  cursor: grabbing;
+}
+
+/* Cuando se desliza a la izquierda */
+.appointment-card.swiped-left {
+  transform: translateX(-120px);
+}
+
+/* Cuando se desliza a la derecha */
+.appointment-card.swiped-right {
+  transform: translateX(120px);
+}
+
+/* --- ESTILOS EXCLUSIVOS DE INTERCAMBIO (SWAP) --- */
+
+.swipe-container.is-swapping {
+  border-color: rgba(46, 204, 113, 0.2);
+}
+
+/* Tarjeta origen del intercambio */
+.appointment-card.is-swapping-source {
+  border: 2px dashed #ebd09c !important;
+  animation: pulseBorder 1.5s infinite;
+  box-shadow: 0 0 20px rgba(197, 160, 89, 0.15);
+  cursor: default;
+}
+
+/* Overlay para tarjetas destino */
+.swap-target-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(46, 204, 113, 0.04);
+  border: 2px dashed rgba(46, 204, 113, 0.35);
+  border-radius: 12px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  cursor: pointer;
+  backdrop-filter: blur(1.5px);
+  transition: all 0.25s ease;
+}
+
+.swap-target-overlay:hover {
+  background-color: rgba(46, 204, 113, 0.12);
+  border-color: #2ecc71;
+  box-shadow: inset 0 0 20px rgba(46, 204, 113, 0.15);
+}
+
+.swap-overlay-icon {
+  font-size: 1.6rem;
+  animation: spinSlow 3s linear infinite;
+  display: inline-block;
+}
+
+.swap-overlay-text {
+  color: #2ecc71;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+  padding: 0 1rem;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+}
+
+/* Badge indicativo de arrastre origen */
+.swap-active-badge {
+  background-color: rgba(197, 160, 89, 0.12);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+  border-radius: 6px;
+  padding: 0.4rem 0.8rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  color: #ebd09c;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-cancel-swap {
+  background-color: #e74c3c;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background-color 0.2s;
+}
+
+.btn-cancel-swap:hover {
+  background-color: #c0392b;
+}
+
+/* Keyframes de animación */
+@keyframes pulseBorder {
+  0% { border-color: rgba(235, 208, 156, 0.3); box-shadow: 0 0 5px rgba(235, 208, 156, 0.1); }
+  50% { border-color: rgba(235, 208, 156, 0.9); box-shadow: 0 0 15px rgba(235, 208, 156, 0.35); }
+  100% { border-color: rgba(235, 208, 156, 0.3); box-shadow: 0 0 5px rgba(235, 208, 156, 0.1); }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Formulario inline de reprogramación */
+.inline-edit-drawer {
+  background-color: #131418;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.inline-edit-drawer h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #ebd09c;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.form-group-inline-edit {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.form-group-inline-edit label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #8f9499;
+}
+
+/* Grid de horas dentro del editor */
+.time-slots-grid-small {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(65px, 1fr));
+  gap: 0.4rem;
+  margin-top: 0.25rem;
+}
+
+.time-chip-small {
+  background: #1c1d22;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  color: #c5c6c7;
+  padding: 0.45rem 0.2rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  font-family: inherit;
+}
+
+.time-chip-small:hover {
+  border-color: #c5a059;
+  color: #ffffff;
+  background-color: rgba(197, 160, 89, 0.05);
+}
+
+.time-chip-small.active {
+  background: linear-gradient(135deg, #ebd09c 0%, #c5a059 100%);
+  color: #0b0c10;
+  border-color: #c5a059;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(197, 160, 89, 0.25);
+}
+
+/* Botones del editor */
+.edit-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.btn-small {
+  flex: 1;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.6rem;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+.btn-cancel {
+  background-color: #2b2b30;
+  color: #c5c6c7;
+}
+
+.btn-cancel:hover {
+  background-color: #3a3a40;
+  color: #ffffff;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #ebd09c 0%, #c5a059 100%);
+  color: #0b0c10;
+  box-shadow: 0 4px 12px rgba(197, 160, 89, 0.15);
+}
+
+.btn-save:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(197, 160, 89, 0.25);
+}
+
+.btn-save:active {
+  transform: translateY(0);
+}
+
